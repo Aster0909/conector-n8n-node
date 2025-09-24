@@ -1,54 +1,33 @@
-# n8n Random Node
 
-Um **conector personalizado** para [n8n](https://n8n.io/) que gera números aleatórios usando a API [Random.org](https://www.random.org/).
+# 🚀 Conector Customizado para n8n – Random Number Generator
 
-## 🚀 Funcionalidade
-
-- Nome do node: **Random**
-- Operação: **True Random Number Generator**
-- Inputs:
-  - **Min**: valor mínimo (inteiro, inclusivo)
-  - **Max**: valor máximo (inteiro, inclusivo)
-- Output: número inteiro aleatório entre `min` e `max`
+Este repositório contém um **Custom Node** para o [n8n](https://n8n.io/), chamado **Random**, que gera um número aleatório entre um valor mínimo e máximo usando a API [Random.org](https://www.random.org/).
 
 ---
 
-## ⚙️ Requisitos
+## 📌 Funcionalidades
 
-- [Node.js 22 LTS](https://nodejs.org/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Docker + Docker Compose](https://docs.docker.com/compose/)
-- [n8n Self-hosted](https://docs.n8n.io/hosting/)
-
----
-
-## 📂 Estrutura do projeto
-
-# n8n Random Node
-
-Um **conector personalizado** para [n8n](https://n8n.io/) que gera números aleatórios usando a API [Random.org](https://www.random.org/).
-
-## 🚀 Funcionalidade
-
-- Nome do node: **Random**
-- Operação: **True Random Number Generator**
-- Inputs:
-  - **Min**: valor mínimo (inteiro, inclusivo)
-  - **Max**: valor máximo (inteiro, inclusivo)
-- Output: número inteiro aleatório entre `min` e `max`
+- Node personalizado chamado **Random**.
+- Operação: **True Random Number Generator**.
+- Inputs:  
+  - **Min** (mínimo, inteiro, obrigatório)  
+  - **Max** (máximo, inteiro, obrigatório)  
+- Saída: número aleatório entre **Min** e **Max** (inclusive).
+- Geração de número randômico via API do **Random.org**.
 
 ---
 
-## ⚙️ Requisitos
+## 🛠️ Pré-requisitos
 
-- [Node.js 22 LTS](https://nodejs.org/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Docker + Docker Compose](https://docs.docker.com/compose/)
-- [n8n Self-hosted](https://docs.n8n.io/hosting/)
+- **Node.js** v22 (LTS) + **TypeScript**
+- **Docker** e **Docker Compose**
+- **PostgreSQL** (subido via Docker Compose)
+- Conta no **GitHub** para clonar este repositório
 
 ---
 
-## 📂 Estrutura do projeto
+## 📂 Estrutura do Projeto
+
 
 n8n-random-node/
 ├── custom/
@@ -60,3 +39,13 @@ n8n-random-node/
 │ ├── package.json
 │ └── tsconfig.build.json
 ├── docker-compose.yml # Infra do n8n + Postgres
+
+
+docker-compose.yml
+services:
+  n8n:
+    environment:
+      - DB_POSTGRESDB_PASSWORD=n8n
+      - N8N_CUSTOM_EXTENSIONS=/home/node/.n8n/custom
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
