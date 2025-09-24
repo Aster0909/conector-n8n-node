@@ -1,0 +1,15 @@
+{
+  "name": "n8n-nodes-random",
+  "version": "1.0.0",
+  "description": "Custom Random Node for n8n",
+  "main": "dist/Random.node.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "n8n-core": "^1.112.1",
+    "n8n-workflow": "^1.110.0",
+    "typescript": "^5.9.2"
+  }
+}
